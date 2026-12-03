@@ -20,6 +20,7 @@ interface CreateProjectOptions {
   projectName: string;
   packages: PkgInstallerMap;
   scopedAppName: string;
+  databaseName: string;
   noInstall: boolean;
   importAlias: string;
   appRouter: boolean;
@@ -29,6 +30,7 @@ interface CreateProjectOptions {
 export const createProject = async ({
   projectName,
   scopedAppName,
+  databaseName,
   packages,
   noInstall,
   appRouter,
@@ -43,6 +45,7 @@ export const createProject = async ({
     projectDir,
     pkgManager,
     scopedAppName,
+    databaseName,
     noInstall,
     appRouter,
     databaseProvider,
@@ -52,6 +55,7 @@ export const createProject = async ({
   installPackages({
     projectName,
     scopedAppName,
+    databaseName,
     projectDir,
     pkgManager,
     packages,

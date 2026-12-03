@@ -9,7 +9,7 @@ import { addPackageScript } from "~/utils/addPackageScript.js";
 export const drizzleInstaller: Installer = ({
   projectDir,
   packages,
-  scopedAppName,
+  databaseName,
   databaseProvider,
 }) => {
   addPackageDependency({
@@ -59,12 +59,12 @@ export const drizzleInstaller: Installer = ({
   let schemaContent = fs.readFileSync(schemaSrc, "utf-8");
   schemaContent = schemaContent.replace(
     "project1_${name}",
-    `${scopedAppName}_\${name}`
+    `${databaseName}_\${name}`
   );
 
   let configContent = fs.readFileSync(configFile, "utf-8");
 
-  configContent = configContent.replace("project1_*", `${scopedAppName}_*`);
+  configContent = configContent.replace("project1_*", `${databaseName}_*`);
 
   const clientSrc = path.join(
     extrasDir,

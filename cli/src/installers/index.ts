@@ -42,6 +42,7 @@ export interface InstallerOptions {
   appRouter?: boolean;
   projectName: string;
   scopedAppName: string;
+  databaseName: string;
   databaseProvider: DatabaseProvider;
 }
 

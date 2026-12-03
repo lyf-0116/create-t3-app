@@ -45,12 +45,13 @@ const main = async () => {
 
   const usePackages = buildPkgInstallerMap(packages, databaseProvider);
 
-  // e.g. dir/@mono/app returns ["@mono/app", "dir/app"]
-  const [scopedAppName, appDir] = parseNameAndPath(appName);
+  // e.g. dir/@mono/app returns ["@mono/app", "dir/app", "mono_app_<hash>"]
+  const [scopedAppName, appDir, databaseName] = parseNameAndPath(appName);
 
   const projectDir = await createProject({
     projectName: appDir,
     scopedAppName,
+    databaseName,
     packages: usePackages,
     databaseProvider,
     importAlias,

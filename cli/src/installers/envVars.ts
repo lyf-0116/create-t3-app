@@ -9,7 +9,7 @@ export const envVariablesInstaller: Installer = ({
   projectDir,
   packages,
   databaseProvider,
-  scopedAppName,
+  databaseName,
 }) => {
   const usingNextAuth = packages?.nextAuth.inUse;
   const usingBetterAuth = packages?.betterAuth.inUse;
@@ -25,7 +25,7 @@ export const envVariablesInstaller: Installer = ({
     !!usingPrisma,
     !!usingDrizzle,
     databaseProvider,
-    scopedAppName
+    databaseName
   );
 
   let envFile = "";
@@ -83,7 +83,7 @@ const getEnvContent = (
   usingPrisma: boolean,
   usingDrizzle: boolean,
   databaseProvider: DatabaseProvider,
-  scopedAppName: string
+  databaseName: string
 ) => {
   let content = `
 # When adding additional environment variables, the schema in "/src/env.js"
@@ -135,9 +135,9 @@ DATABASE_URL='mysql://YOUR_MYSQL_URL_HERE?ssl={"rejectUnauthorized":true}'`;
 DATABASE_URL='mysql://YOUR_MYSQL_URL_HERE?sslaccept=strict'`;
       }
     } else if (databaseProvider === "mysql") {
-      content += `DATABASE_URL="mysql://root:password@localhost:3306/${scopedAppName}"`;
+      content += `DATABASE_URL="mysql://root:password@localhost:3306/${databaseName}"`;
     } else if (databaseProvider === "postgres") {
-      content += `DATABASE_URL="postgresql://postgres:password@localhost:5432/${scopedAppName}"`;
+      content += `DATABASE_URL="postgresql://postgres:password@localhost:5432/${databaseName}"`;
     } else if (databaseProvider === "sqlite") {
       content += 'DATABASE_URL="file:./db.sqlite"';
     }
